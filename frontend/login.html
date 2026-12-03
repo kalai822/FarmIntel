@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - FarmIntel</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* BODY & BACKGROUND */
+body {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+                url("bb.jpeg") no-repeat center center / cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN CARD – GLASS */
+.login-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 35px 25px;
+    width: 400px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .login-card {
+        width: 90%;
+        padding: 25px 20px;
+    }
+}
+
+/* LOGO */
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #22c55e;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+p {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* FIELDS */
+.field {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.field input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.field input:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 15px rgba(34,197,94,0.4);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(34,197,94,0.45);
+}
+
+/* LINKS */
+.link {
+    margin-top: 18px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+}
+
+.link a {
+    color: #22c55e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+  <div class="logo">🌱 FarmIntel</div>
+  <p>Welcome Back<br>Login to access your dashboard</p>
+
+  <div class="field">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="farmer@example.com">
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="••••••••">
+  </div>
+
+  <button onclick="login()">Login</button>
+
+  <div class="link">
+    Don't have an account? <a href="register.html">Register</a>
+  </div>
+</div>
+
+<script>
+function login(){
+
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  if(!email || !password){
+    alert("Please fill all fields");
+    return;
+  }
+
+  // ✅ get all users
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  if(users.length === 0){
+    alert("No users found. Please register first.");
+    return;
+  }
+
+  // ✅ find matching user
+  let user = users.find(u => u.email === email && u.password === password);
+
+  if(user){
+
+    // ✅ save logged in user info
+    localStorage.setItem("loggedUser", user.name);
+    localStorage.setItem("loggedUserCity", user.city);
+    localStorage.setItem("loggedUserState", user.state);
+
+    window.location.href = "dashboard/dashboard.html";
+  }
+  else{
+    alert("Invalid login details or user not registered");
+  }
+}
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Market Recommendations | FarmIntel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25)),
+    url("pp.png");
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+}
+.market-bg::before{
+  content: "";
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.market-bg *{
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+header h3{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+header a{
+  text-decoration:none;
+  color:white;
+  padding:10px 22px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  font-weight:700;
+  transition:.3s;
+}
+
+header a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(34,197,94,0.6);
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:50px auto;
+  padding:20px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.title h1{
+  font-size:38px;
+  font-weight:800;
+  text-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+
+.title p{
+  color:#d1fae5;
+  font-size:16px;
+}
+
+/* MAIN GRID */
+.main{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  gap:35px;
+}
+
+/* CARDS */
+.card{
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.05)
+  );
+  backdrop-filter:blur(22px);
+  padding:30px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 30px 60px rgba(0,0,0,0.45);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.01);
+}
+
+/* FORM */
+label{
+  font-size:14px;
+  color:#e5e7eb;
+  letter-spacing:.5px;
+}
+
+/* CUSTOM SELECT */
+.custom-select{
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.selected{
+  background:rgba(255,255,255,0.9);
+  padding:14px;
+  border-radius:14px;
+  cursor: pointer;
+  font-size:15px;
+  color:#111;
+  font-weight:600;
+  box-shadow:inset 0 0 0 2px rgba(34,197,94,0.4);
+}
+
+.selected:hover{
+  box-shadow:0 0 0 2px #22c55e, 0 0 20px rgba(34,197,94,0.6);
+}
+
+.options{
+  position:absolute;
+  top:115%;
+  left:0;
+  width:100%;
+  max-height:220px;
+  overflow-y:auto;
+  background:rgba(255,255,255,0.95);
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  display:none;
+  z-index:1000;
+  animation:drop .3s ease;
+}
+
+@keyframes drop{
+  from{opacity:0; transform:translateY(-10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.options div{
+  padding:12px 15px;
+  cursor:pointer;
+  font-size:14px;
+  color:#111;
+  transition:.2s;
+}
+
+.options div:hover{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+  padding-left:22px;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:800;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  box-shadow:0 12px 30px rgba(34,197,94,0.6);
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 18px 40px rgba(34,197,94,0.9);
+}
+
+/* RESULT */
+.market-card{
+  background:linear-gradient(
+    135deg,
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.25)
+  );
+  padding:16px 22px;
+  border-radius:16px;
+  margin-bottom:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border:1px solid rgba(255,255,255,0.15);
+  animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.market-name{
+  font-weight:700;
+  font-size:15px;
+}
+
+.market-price{
+  color:#00ff88;
+  font-weight:900;
+  font-size:16px;
+  text-shadow:0 0 10px rgba(0,255,136,0.8);
+}
+
+.placeholder{
+  text-align:center;
+  color:#d1fae5;
+  margin-top:100px;
+  font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h3>🌾 FarmIntel</h3>
+  <a href="dashboard.html">Dashboard</a>
+</header>
+
+<div class="container">
+
+  <div class="title">
+    <h1>Market Recommendations</h1>
+    <p>Find the best Indian markets to sell your crops</p>
+  </div>
+
+  <div class="main">
+
+    <!-- LEFT -->
+    <div class="card">
+      <h3>Analysis Parameters</h3>
+
+      <label>Select Crop</label>
+
+      <div class="custom-select" id="customSelect">
+        <div class="selected">Choose crop</div>
+        <div class="options">
+          <div>Apple</div>
+          <div>Banana</div>
+          <div>Barley</div>
+          <div>Bengal Gram</div>
+          <div>Beetroot</div>
+          <div>Bitter Gourd</div>
+          <div>Bottle Gourd</div>
+          <div>Brinjal</div>
+          <div>Cabbage</div>
+          <div>Capsicum</div>
+          <div>Cardamom</div>
+          <div>Carrot</div>
+          <div>Cauliflower</div>
+          <div>Chickpea</div>
+          <div>Chilli</div>
+          <div>Coconut</div>
+          <div>Coffee</div>
+          <div>Coriander</div>
+          <div>Cotton</div>
+          <div>Cowpea</div>
+          <div>Cucumber</div>
+          <div>Cumin</div>
+          <div>Finger Millet</div>
+          <div>Garlic</div>
+          <div>Ginger</div>
+          <div>Grapes</div>
+          <div>Green Gram</div>
+          <div>Groundnut</div>
+          <div>Guava</div>
+          <div>Horse Gram</div>
+          <div>Lentil</div>
+          <div>Maize</div>
+          <div>Mango</div>
+          <div>Mustard</div>
+          <div>Okra</div>
+          <div>Onion</div>
+          <div>Orange</div>
+          <div>Pearl Millet</div>
+          <div>Peas</div>
+          <div>Pepper</div>
+          <div>Pomegranate</div>
+          <div>Potato</div>
+          <div>Pumpkin</div>
+          <div>Radish</div>
+          <div>Red Gram</div>
+          <div>Rice</div>
+          <div>Sesame</div>
+          <div>Sorghum</div>
+          <div>Spinach</div>
+          <div>Strawberry</div>
+          <div>Sugarcane</div>
+          <div>Sunflower</div>
+          <div>Tea</div>
+          <div>Tomato</div>
+          <div>Turmeric</div>
+          <div>Watermelon</div>
+          <div>Wheat</div>
+        </div>
+      </div>
+
+      <button onclick="findMarkets()">Find Best Markets</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card" id="result">
+      <div class="placeholder">
+        🌍 Select a crop to get market recommendations
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedValue = "";
+
+/* CUSTOM SELECT LOGIC */
+const customSelect = document.getElementById("customSelect");
+const selected = customSelect.querySelector(".selected");
+const options = customSelect.querySelector(".options");
+const optionItems = options.querySelectorAll("div");
+
+selected.addEventListener("click", () => {
+  options.style.display = options.style.display === "block" ? "none" : "block";
+});
+
+optionItems.forEach(option => {
+  option.addEventListener("click", () => {
+    selected.innerText = option.innerText;
+    selectedValue = option.innerText.replace(" ", "_");
+    options.style.display = "none";
+  });
+});
+
+document.addEventListener("click", (e) => {
+  if (!customSelect.contains(e.target)) {
+    options.style.display = "none";
+  }
+});
+
+/* MARKET DATA */
+const marketData = {
+  "Apple": ["Shimla", "Kullu", "Srinagar", "Ooty"],
+  "Banana": ["Trichy", "Coimbatore", "Jalgaon", "Nanded"],
+  "Barley": ["Jaipur", "Bikaner", "Hisar", "Udaipur"],
+  "Bengal Gram": ["Indore", "Bhopal", "Akola", "Nagpur"],
+  "Beetroot": ["Ooty", "Kodaikanal", "Bangalore", "Pune"],
+  "Bitter Gourd": ["Dindigul", "Salem", "Erode", "Madurai"],
+  "Bottle Gourd": ["Vellore", "Tiruppur", "Nashik", "Surat"],
+  "Brinjal": ["Kolar", "Salem", "Madurai", "Hyderabad"],
+
+  "Cabbage": ["Ooty", "Nilgiris", "Bangalore", "Pune"],
+  "Capsicum": ["Ooty", "Kodaikanal", "Bangalore", "Coimbatore"],
+  "Cardamom": ["Idukki", "Munnar", "Thekkady", "Wayanad"],
+  "Carrot": ["Ooty", "Kodaikanal", "Nilgiris", "Shimla"],
+  "Cauliflower": ["Bangalore", "Pune", "Patna", "Delhi"],
+  "Chickpea": ["Indore", "Akola", "Nagpur", "Latur"],
+  "Chilli": ["Guntur", "Warangal", "Byadgi", "Khammam"],
+  "Coconut": ["Pollachi", "Kozhikode", "Alappuzha", "Erode"],
+  "Coffee": ["Chikmagalur", "Coorg", "Wayanad", "Nilgiris"],
+  "Coriander": ["Kota", "Ramnagar", "Erode", "Salem"],
+  "Cotton": ["Coimbatore", "Nagpur", "Akola", "Warangal"],
+  "Cowpea": ["Tirunelveli", "Madurai", "Thanjavur", "Erode"],
+  "Cucumber": ["Kolar", "Bangalore", "Salem", "Vellore"],
+  "Cumin": ["Unjha", "Jodhpur", "Nagaur", "Barmer"],
+
+  "Finger Millet": ["Mandya", "Hassan", "Tumkur", "Salem"],
+
+  "Garlic": ["Indore", "Mandsaur", "Ratlam", "Neemuch"],
+  "Ginger": ["Erode", "Idukki", "Wayanad", "Sikkim"],
+  "Grapes": ["Nashik", "Sangli", "Solapur", "Pune"],
+  "Green Gram": ["Akola", "Nagpur", "Kurnool", "Guntur"],
+  "Groundnut": ["Anantapur", "Rajkot", "Junagadh", "Tiruchirappalli"],
+  "Guava": ["Allahabad", "Vellore", "Madurai", "Pune"],
+
+  "Horse Gram": ["Salem", "Dharmapuri", "Anantapur", "Kolar"],
+  "Lentil": ["Kanpur", "Prayagraj", "Patna", "Bhopal"],
+
+  "Maize": ["Davangere", "Nizamabad", "Warangal", "Bangalore"],
+  "Mango": ["Krishnagiri", "Salem", "Ratnagiri", "Malihabad"],
+  "Mustard": ["Alwar", "Bharatpur", "Kota", "Sirsa"],
+
+  "Okra": ["Vellore", "Salem", "Madurai", "Hyderabad"],
+  "Onion": ["Nashik", "Lasalgaon", "Ahmednagar", "Pune"],
+  "Orange": ["Nagpur", "Amravati", "Jalgaon", "Warud"],
+
+  "Pearl Millet": ["Jodhpur", "Bikaner", "Nagaur", "Barmer"],
+  "Peas": ["Shimla", "Ooty", "Nilgiris", "Dehradun"],
+  "Pepper": ["Wayanad", "Idukki", "Coorg", "Thekkady"],
+  "Pomegranate": ["Solapur", "Sangli", "Bijapur", "Pune"],
+  "Potato": ["Agra", "Hooghly", "Indore", "Meerut"],
+  "Pumpkin": ["Salem", "Dindigul", "Coimbatore", "Pune"],
+
+  "Radish": ["Ooty", "Nilgiris", "Bangalore", "Pune"],
+  "Red Gram": ["Gulbarga", "Latur", "Akola", "Nagpur"],
+  "Rice": ["Chennai - Koyambedu", "Delhi - Azadpur", "Kolkata - Sealdah", "Hyderabad - Bowenpally"],
+
+  "Sesame": ["Erode", "Kancheepuram", "Villupuram", "Tirunelveli"],
+  "Sorghum": ["Solapur", "Bijapur", "Gulbarga", "Akola"],
+  "Spinach": ["Ooty", "Bangalore", "Salem", "Coimbatore"],
+  "Strawberry": ["Mahabaleshwar", "Ooty", "Panchgani", "Dehradun"],
+  "Sugarcane": ["Erode", "Kolhapur", "Belgaum", "Meerut"],
+  "Sunflower": ["Kurnool", "Raichur", "Bellary", "Bijapur"],
+
+  "Tea": ["Nilgiris", "Darjeeling", "Assam", "Munnar"],
+  "Tomato": ["Madurai", "Salem", "Bangalore", "Kolar"],
+  "Turmeric": ["Erode", "Salem", "Nizamabad", "Sangli"],
+
+  "Watermelon": ["Madurai", "Tirunelveli", "Solapur", "Nagpur"],
+  "Wheat": ["Khanna", "Indore", "Kanpur", "Meerut"]
+};
+
+
+/* FIND MARKETS */
+function findMarkets(){
+  const crop = selectedValue;
+  const result = document.getElementById("result");
+
+  if(!crop){
+    alert("Please select a crop");
+    return;
+  }
+
+  let markets = marketData[crop] || ["No data available"];
+  let html = `<h3>Best markets for ${crop.replace("_"," ")}</h3><br>`;
+
+  markets.forEach(market=>{
+    let price = "₹" + (Math.floor(Math.random()*2000)+1000);
+    html += `
+      <div class="market-card">
+        <div class="market-name">📍 ${market}</div>
+        <div class="market-price">${price}/quintal</div>
+      </div>
+    `;
+  });
+
+  result.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

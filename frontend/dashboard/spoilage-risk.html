@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FarmIntel | Spoilage Risk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: 
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("ph.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color:white;
+}
+#resultCard{
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("ph.png");
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* Header */
+header{
+  padding:18px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+header h2{
+  font-weight:800;
+}
+
+header a{
+  text-decoration:none;
+  color:white;
+  padding:8px 20px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  font-weight:700;
+}
+
+/* Main */
+.container{
+  max-width:1100px;
+  margin:60px auto;
+  padding:20px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:40px;
+}
+.title h1{
+  font-size:38px;
+  font-weight:800;
+}
+.title p{
+  color:#cbd5f5;
+}
+
+/* Grid */
+.main{
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:40px;
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  border-radius:24px;
+  padding:28px;
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 25px 60px rgba(0,0,0,0.4);
+  overflow: visible; /* 🔥 FIX */
+}
+
+/* Inputs */
+label{
+  font-size:14px;
+  color:#cbd5f5;
+}
+
+select{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  margin-bottom:22px;
+  border-radius:12px;
+  border:none;
+  font-size:15px;
+  position: relative;
+  z-index: 9999; /* 🔥 FIX */
+}
+
+/* Button */
+button{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:800;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  margin-top:10px;
+}
+
+/* Result */
+.placeholder{
+  text-align:center;
+  color:#cbd5f5;
+  margin-top:90px;
+  font-size:18px;
+}
+
+.info{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.risk{
+  margin-top:25px;
+  padding:22px;
+  border-radius:16px;
+  text-align:center;
+  font-size:22px;
+  font-weight:800;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🌾 FarmIntel</h2>
+  <a href="dashboard.html">Dashboard</a>
+</header>
+
+<div class="container">
+  <div class="title">
+    <h1>Spoilage Risk Analysis</h1>
+    <p>Offline AI style simulation</p>
+  </div>
+
+  <div class="main">
+
+    <!-- Left -->
+    <div class="card">
+      <h3>Analysis Parameters</h3>
+
+      <label>Select Crop</label>
+      <select id="crop">
+        <option value="">Choose crop</option>
+        <option>Apple</option>
+        <option>Banana</option>
+        <option>Orange</option>
+        <option>Mango</option>
+        <option>Grapes</option>
+        <option>Guava</option>
+        <option>Pomegranate</option>
+        <option>Watermelon</option>
+        <option>Strawberry</option>
+        <option>Tomato</option>
+        <option>Onion</option>
+        <option>Potato</option>
+        <option>Brinjal</option>
+        <option>Carrot</option>
+        <option>Beetroot</option>
+        <option>Cabbage</option>
+        <option>Cauliflower</option>
+        <option>Capsicum</option>
+        <option>Chilli</option>
+        <option>Cucumber</option>
+        <option>Okra</option>
+        <option>Garlic</option>
+        <option>Ginger</option>
+        <option>Pumpkin</option>
+        <option>Radish</option>
+        <option>Spinach</option>
+        <option>Rice</option>
+        <option>Wheat</option>
+        <option>Maize</option>
+        <option>Barley</option>
+        <option>Sorghum</option>
+        <option>Pearl Millet</option>
+        <option>Finger Millet</option>
+        <option>Bengal Gram</option>
+        <option>Green Gram</option>
+        <option>Black Gram</option>
+        <option>Red Gram</option>
+        <option>Horse Gram</option>
+        <option>Lentil</option>
+        <option>Chickpea</option>
+        <option>Peas</option>
+        <option>Cowpea</option>
+        <option>Groundnut</option>
+        <option>Sunflower</option>
+        <option>Mustard</option>
+        <option>Sesame</option>
+        <option>Coconut</option>
+        <option>Cotton</option>
+        <option>Sugarcane</option>
+        <option>Tea</option>
+        <option>Coffee</option>
+        <option>Pepper</option>
+        <option>Turmeric</option>
+        <option>Coriander</option>
+        <option>Cumin</option>
+        <option>Cardamom</option>
+      </select>
+
+      <label>Select Location (India)</label>
+      <select id="location">
+        <option value="">Choose location</option>
+        <option>Chennai</option>
+        <option>Coimbatore</option>
+        <option>Madurai</option>
+        <option>Salem</option>
+        <option>Bangalore</option>
+        <option>Hyderabad</option>
+        <option>Delhi</option>
+        <option>Mumbai</option>
+        <option>Pune</option>
+        <option>Nashik</option>
+        <option>Trichy</option>
+        <option>Erode</option>
+        <option>Vellore</option>
+        <option>Kochi</option>
+        <option>Guntur</option>
+        <option>Warangal</option>
+        <option>Indore</option>
+        <option>Bhopal</option>
+        <option>Jaipur</option>
+        <option>Udaipur</option>
+        <option>Patna</option>
+        <option>Lucknow</option>
+        <option>Kanpur</option>
+        <option>Meerut</option>
+        <option>Agra</option>
+        <option>Kolkata</option>
+        <option>Shimla</option>
+        <option>Dehradun</option>
+      </select>
+
+      <button onclick="analyzeRisk()">Analyze Spoilage Risk</button>
+    </div>
+
+    <!-- Right -->
+    <div class="card" id="resultCard">
+      <div class="placeholder" id="placeholder">
+        🌍 Select crop and location
+      </div>
+      <div id="result" style="display:none;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function analyzeRisk(){
+  const crop=document.getElementById("crop").value;
+  const location=document.getElementById("location").value;
+
+  if(!crop || !location){
+    alert("Please select both crop and location");
+    return;
+  }
+
+  document.getElementById("placeholder").style.display="none";
+  const result=document.getElementById("result");
+  result.style.display="block";
+
+  const temp = Math.floor(Math.random()*15)+20;
+  const hum = Math.floor(Math.random()*40)+40;
+
+  let risk="LOW 🟢", color="#22c55e", text="#fff";
+  if(temp>30 && hum>70){ risk="HIGH 🔴"; color="#ef4444"; }
+  else if(temp>25 || hum>60){ risk="MEDIUM 🟡"; color="#facc15"; text="#000"; }
+
+  result.innerHTML=`
+    <h2>${location}</h2>
+    <div class="info"><span>Crop</span><b>${crop}</b></div>
+    <div class="info"><span>Temperature</span><b>${temp} °C</b></div>
+    <div class="info"><span>Humidity</span><b>${hum}%</b></div>
+    <div class="risk" style="background:${color};color:${text}">
+      Spoilage Risk: ${risk}
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

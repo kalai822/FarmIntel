@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crops Catalog - FarmIntel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ecfdf3,#f0fdf4);
+  color:#1f2937;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:#ffffff;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+.logo{
+  font-size:24px;
+  font-weight:800;
+  color:#16a34a;
+}
+
+nav a{
+  text-decoration:none;
+  font-weight:700;
+  color:#111;
+}
+
+.container{
+  padding:50px 60px;
+}
+
+h1{
+  font-size:34px;
+}
+
+.search-bar{
+  display:flex;
+  gap:15px;
+  margin:25px 0 40px;
+}
+
+.search-bar input,
+.search-bar select{
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #d1fae5;
+  width:100%;
+  font-size:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#ffffff;
+  border-radius:16px;
+  padding:16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.tag{
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:20px;
+  background:#dcfce7;
+  color:#166534;
+  font-weight:700;
+}
+
+.price{
+  margin:10px 0;
+  font-weight:800;
+  color:#065f46;
+}
+
+.badge{
+  padding:6px 12px;
+  border-radius:14px;
+  font-size:12px;
+  color:#fff;
+  display:inline-block;
+  font-weight:700;
+}
+
+.low{background:#16a34a;}
+.medium{background:#facc15;color:#000;}
+.high{background:#ef4444;}
+
+.date{
+  font-size:12px;
+  color:#6b7280;
+  margin-top:6px;
+}
+/* ===== FULL PAGE FARM BACKGROUND ===== */
+body.bg-page{
+  margin: 0;
+  min-height: 100vh;
+
+  background-image: url("farm-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ===== DARK OVERLAY ===== */
+body.bg-page::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: -1;
+}
+
+/* ===== CROPS CATALOG TITLE ===== */
+body.bg-page .container h1{
+  color: #d9f99d;          /* light farm green */
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+}
+
+/* ===== SUBTITLE FIX (IMPORTANT) ===== */
+body.bg-page .container #subText{
+  color: #fefce8;          /* cream white */
+  font-size: 1.05rem;
+  margin-top: 10px;
+
+  background: rgba(0,0,0,0.45); /* dark glass */
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 10px;
+
+  backdrop-filter: blur(4px);
+  animation: fadeUp 0.8s ease-out;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+  from{
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes fadeUp{
+  from{
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+body.bg-page{
+  animation: zoomBg 20s infinite alternate;
+}
+
+@keyframes zoomBg{
+  from{ background-size: 100%; }
+  to{ background-size: 110%; }
+}
+.card h3,
+.card .price,
+.card .date{
+  color:#1f2937;
+}
+
+.card .tag{
+  color:#166534;
+}
+
+.card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+.card{
+  will-change: transform;
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.dash-btn{
+  padding:10px 18px;
+  background:linear-gradient(135deg,#16a34a,#22c55e);
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dash-btn:hover{
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+.top-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+}
+
+/* LEFT */
+.logo{
+  font-size:26px;
+  font-weight:800;
+  color:#22c55e;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+/* Language dropdown */
+#langSelect{
+  padding:8px 14px;
+  border-radius:10px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+
+
+
+</style>
+</head>
+
+<body class="bg-page">
+
+
+<nav class="top-nav">
+  <!-- LEFT -->
+  <div class="logo">
+    🌾 FarmIntel
+  </div>
+
+  <!-- RIGHT -->
+  <div class="nav-right">
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+      <option value="hi">हिंदी</option>
+    </select>
+
+    <!-- Dashboard button (UNCHANGED) -->
+    <button class="dash-btn" onclick="goDashboard()">
+      Dashboard →
+    </button>
+  </div>
+</nav>
+
+
+<div class="container">
+  <h1 id="titleText">Crops Catalog</h1>
+  <p id="subText">India crop price intelligence system</p>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search crops...">
+    <select id="categoryFilter">
+      <option value="All">All</option>
+      <option value="Grain">Grains</option>
+      <option value="Vegetable">Vegetables</option>
+      <option value="Fruit">Fruits</option>
+      <option value="Greens">Greens</option>
+    </select>
+  </div>
+
+  <div class="grid" id="cropGrid"></div>
+</div>
+
+<script>
+// ================= LANGUAGE =================
+let currentLang = "en";
+
+const langText = {
+  en:{
+    title:"Crops Catalog",
+    sub:"India crop price intelligence system",
+    Updated:"Updated",
+    Risk:"Risk"
+  },
+  ta:{
+    title:"பயிர் பட்டியல்",
+    sub:"இந்திய பயிர் விலை தகவல் அமைப்பு",
+    Updated:"புதுப்பிக்கப்பட்ட தேதி",
+    Risk:"ஆபத்து",
+    Grain:"தானியம்",
+    Vegetable:"காய்கறி",
+    Fruit:"பழம்",
+    Greens:"கீரை",
+    Low:"குறைவு",
+    Medium:"மிதம்",
+    High:"அதிகம்"
+  },
+  hi:{
+    title:"फसल सूची",
+    sub:"भारत फसल मूल्य जानकारी प्रणाली",
+    Updated:"अपडेट तिथि",
+    Risk:"जोखिम",
+    Grain:"अनाज",
+    Vegetable:"सब्ज़ी",
+    Fruit:"फल",
+    Greens:"हरी सब्ज़ी",
+    Low:"कम",
+    Medium:"मध्यम",
+    High:"अधिक"
+  }
+};
+
+// ================= CROPS =================
+const crops = [
+
+/* ===================== GRAINS (50) ===================== */
+{name:"Rice",type:"Grain",price:32,risk:"Low"},
+{name:"Wheat",type:"Grain",price:28,risk:"Low"},
+{name:"Maize",type:"Grain",price:22,risk:"Low"},
+{name:"Bajra",type:"Grain",price:25,risk:"Medium"},
+{name:"Ragi",type:"Grain",price:30,risk:"Medium"},
+{name:"Jowar",type:"Grain",price:26,risk:"Medium"},
+{name:"Barley",type:"Grain",price:24,risk:"Low"},
+{name:"Foxtail Millet",type:"Grain",price:34,risk:"Medium"},
+{name:"Little Millet",type:"Grain",price:36,risk:"Medium"},
+{name:"Kodo Millet",type:"Grain",price:35,risk:"Medium"},
+{name:"Barnyard Millet",type:"Grain",price:38,risk:"Medium"},
+{name:"Pearl Millet",type:"Grain",price:29,risk:"Low"},
+{name:"Sorghum",type:"Grain",price:27,risk:"Low"},
+{name:"Broken Rice",type:"Grain",price:20,risk:"Low"},
+{name:"Brown Rice",type:"Grain",price:45,risk:"Medium"},
+{name:"Red Rice",type:"Grain",price:48,risk:"Medium"},
+{name:"Black Rice",type:"Grain",price:65,risk:"High"},
+{name:"Quinoa",type:"Grain",price:90,risk:"High"},
+{name:"Amaranth Grain",type:"Grain",price:55,risk:"Medium"},
+{name:"Corn Grits",type:"Grain",price:23,risk:"Low"},
+{name:"Oats",type:"Grain",price:40,risk:"Medium"},
+{name:"Rye",type:"Grain",price:42,risk:"Medium"},
+{name:"Spelt",type:"Grain",price:60,risk:"High"},
+{name:"Teff",type:"Grain",price:70,risk:"High"},
+{name:"Buckwheat",type:"Grain",price:58,risk:"Medium"},
+{name:"Cholam",type:"Grain",price:26,risk:"Low"},
+{name:"Thinai",type:"Grain",price:34,risk:"Medium"},
+{name:"Samai",type:"Grain",price:36,risk:"Medium"},
+{name:"Varagu",type:"Grain",price:35,risk:"Medium"},
+{name:"Kuthiraivali",type:"Grain",price:38,risk:"Medium"},
+{name:"Maize Flour",type:"Grain",price:24,risk:"Low"},
+{name:"Rice Flour",type:"Grain",price:28,risk:"Low"},
+{name:"Wheat Flour",type:"Grain",price:32,risk:"Low"},
+{name:"Millet Flour",type:"Grain",price:40,risk:"Medium"},
+{name:"Paddy",type:"Grain",price:21,risk:"Low"},
+{name:"Boiled Rice",type:"Grain",price:34,risk:"Low"},
+{name:"Raw Rice",type:"Grain",price:30,risk:"Low"},
+{name:"Idli Rice",type:"Grain",price:33,risk:"Low"},
+{name:"Seeraga Samba",type:"Grain",price:55,risk:"Medium"},
+{name:"Ponni Rice",type:"Grain",price:42,risk:"Medium"},
+{name:"Jeera Rice",type:"Grain",price:60,risk:"Medium"},
+{name:"Basmati Rice",type:"Grain",price:85,risk:"High"},
+{name:"Rajma",type:"Grain",price:95,risk:"High"},
+{name:"Green Gram",type:"Grain",price:70,risk:"Medium"},
+{name:"Black Gram",type:"Grain",price:75,risk:"Medium"},
+{name:"Toor Dal",type:"Grain",price:110,risk:"High"},
+{name:"Chickpea",type:"Grain",price:80,risk:"Medium"},
+{name:"Horse Gram",type:"Grain",price:65,risk:"Medium"},
+
+/* ===================== VEGETABLES (60) ===================== */
+{name:"Tomato",type:"Vegetable",price:18,risk:"High"},
+{name:"Potato",type:"Vegetable",price:16,risk:"Medium"},
+{name:"Onion",type:"Vegetable",price:14,risk:"Low"},
+{name:"Brinjal",type:"Vegetable",price:20,risk:"Medium"},
+{name:"Carrot",type:"Vegetable",price:24,risk:"Low"},
+{name:"Cabbage",type:"Vegetable",price:12,risk:"Low"},
+{name:"Cauliflower",type:"Vegetable",price:22,risk:"Medium"},
+{name:"Beans",type:"Vegetable",price:28,risk:"Medium"},
+{name:"Peas",type:"Vegetable",price:30,risk:"Medium"},
+{name:"Lady Finger",type:"Vegetable",price:26,risk:"Low"},
+{name:"Bottle Gourd",type:"Vegetable",price:15,risk:"Low"},
+{name:"Bitter Gourd",type:"Vegetable",price:35,risk:"Medium"},
+{name:"Ridge Gourd",type:"Vegetable",price:25,risk:"Low"},
+{name:"Snake Gourd",type:"Vegetable",price:24,risk:"Low"},
+{name:"Pumpkin",type:"Vegetable",price:14,risk:"Low"},
+{name:"Beetroot",type:"Vegetable",price:22,risk:"Low"},
+{name:"Radish",type:"Vegetable",price:18,risk:"Low"},
+{name:"Turnip",type:"Vegetable",price:20,risk:"Low"},
+{name:"Sweet Potato",type:"Vegetable",price:28,risk:"Medium"},
+{name:"Drumstick",type:"Vegetable",price:40,risk:"High"},
+{name:"Capsicum",type:"Vegetable",price:45,risk:"High"},
+{name:"Green Chilli",type:"Vegetable",price:38,risk:"High"},
+{name:"Garlic",type:"Vegetable",price:110,risk:"High"},
+{name:"Ginger",type:"Vegetable",price:95,risk:"High"},
+{name:"Cucumber",type:"Vegetable",price:20,risk:"Low"},
+{name:"Ash Gourd",type:"Vegetable",price:18,risk:"Low"},
+{name:"Cluster Beans",type:"Vegetable",price:32,risk:"Medium"},
+{name:"French Beans",type:"Vegetable",price:35,risk:"Medium"},
+{name:"Broad Beans",type:"Vegetable",price:38,risk:"Medium"},
+{name:"Chow Chow",type:"Vegetable",price:22,risk:"Low"},
+{name:"Knol Khol",type:"Vegetable",price:20,risk:"Low"},
+{name:"Spring Onion",type:"Vegetable",price:28,risk:"Medium"},
+{name:"Leeks",type:"Vegetable",price:40,risk:"Medium"},
+{name:"Zucchini",type:"Vegetable",price:55,risk:"High"},
+{name:"Broccoli",type:"Vegetable",price:70,risk:"High"},
+{name:"Mushroom",type:"Vegetable",price:90,risk:"High"},
+{name:"Sweet Corn",type:"Vegetable",price:35,risk:"Medium"},
+{name:"Raw Banana",type:"Vegetable",price:22,risk:"Low"},
+{name:"Yam",type:"Vegetable",price:28,risk:"Medium"},
+{name:"Tapioca",type:"Vegetable",price:18,risk:"Low"},
+{name:"Lotus Stem",type:"Vegetable",price:45,risk:"High"},
+{name:"Elephant Yam",type:"Vegetable",price:30,risk:"Medium"},
+{name:"Kohlrabi",type:"Vegetable",price:26,risk:"Low"},
+{name:"Drumstick Flower",type:"Vegetable",price:60,risk:"High"},
+{name:"Celery",type:"Vegetable",price:45,risk:"Medium"},
+{name:"Artichoke",type:"Vegetable",price:95,risk:"High"},
+{name:"Asparagus",type:"Vegetable",price:120,risk:"High"},
+{name:"Fennel Bulb",type:"Vegetable",price:48,risk:"Medium"},
+{name:"Parsnip",type:"Vegetable",price:55,risk:"Medium"},
+{name:"Karela",type:"Vegetable",price:34,risk:"Medium"},
+{name:"Tinda",type:"Vegetable",price:25,risk:"Low"},
+{name:"Ivy Gourd",type:"Vegetable",price:22,risk:"Low"},
+{name:"Pointed Gourd",type:"Vegetable",price:26,risk:"Low"},
+
+/* ===================== FRUITS (50) ===================== */
+{name:"Mango",type:"Fruit",price:60,risk:"High"},
+{name:"Banana",type:"Fruit",price:28,risk:"Low"},
+{name:"Apple",type:"Fruit",price:80,risk:"Medium"},
+{name:"Orange",type:"Fruit",price:45,risk:"Low"},
+{name:"Papaya",type:"Fruit",price:30,risk:"Low"},
+{name:"Pineapple",type:"Fruit",price:55,risk:"Medium"},
+{name:"Watermelon",type:"Fruit",price:18,risk:"Low"},
+{name:"Muskmelon",type:"Fruit",price:25,risk:"Low"},
+{name:"Grapes",type:"Fruit",price:70,risk:"High"},
+{name:"Guava",type:"Fruit",price:35,risk:"Low"},
+{name:"Pomegranate",type:"Fruit",price:95,risk:"High"},
+{name:"Chikoo",type:"Fruit",price:40,risk:"Medium"},
+{name:"Custard Apple",type:"Fruit",price:60,risk:"Medium"},
+{name:"Jackfruit",type:"Fruit",price:22,risk:"Low"},
+{name:"Strawberry",type:"Fruit",price:140,risk:"High"},
+{name:"Blueberry",type:"Fruit",price:220,risk:"High"},
+{name:"Pear",type:"Fruit",price:75,risk:"Medium"},
+{name:"Plum",type:"Fruit",price:85,risk:"Medium"},
+{name:"Kiwi",type:"Fruit",price:120,risk:"High"},
+{name:"Fig",type:"Fruit",price:90,risk:"Medium"},
+{name:"Lemon",type:"Fruit",price:35,risk:"Low"},
+{name:"Sweet Lime",type:"Fruit",price:40,risk:"Low"},
+{name:"Dragon Fruit",type:"Fruit",price:150,risk:"High"},
+{name:"Avocado",type:"Fruit",price:180,risk:"High"},
+{name:"Raspberry",type:"Fruit",price:240,risk:"High"},
+{name:"Blackberry",type:"Fruit",price:230,risk:"High"},
+{name:"Mulberry",type:"Fruit",price:60,risk:"Medium"},
+{name:"Dates",type:"Fruit",price:110,risk:"High"},
+{name:"Apricot",type:"Fruit",price:95,risk:"High"},
+{name:"Peach",type:"Fruit",price:85,risk:"Medium"},
+{name:"Nectarine",type:"Fruit",price:90,risk:"Medium"},
+{name:"Cherry",type:"Fruit",price:260,risk:"High"},
+{name:"Olive",type:"Fruit",price:120,risk:"High"},
+{name:"Star Fruit",type:"Fruit",price:65,risk:"Medium"},
+{name:"Jamun",type:"Fruit",price:50,risk:"Medium"},
+{name:"Bael",type:"Fruit",price:45,risk:"Low"},
+{name:"Amla",type:"Fruit",price:40,risk:"Low"},
+{name:"Lychee",type:"Fruit",price:70,risk:"Medium"},
+{name:"Longan",type:"Fruit",price:85,risk:"Medium"},
+{name:"Rambutan",type:"Fruit",price:110,risk:"High"},
+{name:"Mangosteen",type:"Fruit",price:190,risk:"High"},
+{name:"Soursop",type:"Fruit",price:95,risk:"High"},
+{name:"Passion Fruit",type:"Fruit",price:120,risk:"High"},
+{name:"Tamarind",type:"Fruit",price:30,risk:"Low"},
+{name:"Gooseberry",type:"Fruit",price:38,risk:"Low"},
+{name:"Breadfruit",type:"Fruit",price:55,risk:"Medium"},
+{name:"Pomelo",type:"Fruit",price:60,risk:"Medium"},
+{name:"Cranberry",type:"Fruit",price:210,risk:"High"},
+
+/* ===================== GREENS (40) ===================== */
+{name:"Spinach",type:"Greens",price:15,risk:"Low"},
+{name:"Coriander",type:"Greens",price:12,risk:"Low"},
+{name:"Mint",type:"Greens",price:10,risk:"Low"},
+{name:"Fenugreek Leaves",type:"Greens",price:18,risk:"Medium"},
+{name:"Drumstick Leaves",type:"Greens",price:20,risk:"Medium"},
+{name:"Amaranthus",type:"Greens",price:16,risk:"Low"},
+{name:"Mustard Greens",type:"Greens",price:22,risk:"Medium"},
+{name:"Curry Leaves",type:"Greens",price:30,risk:"Medium"},
+{name:"Sorrel Leaves",type:"Greens",price:18,risk:"Low"},
+{name:"Malabar Spinach",type:"Greens",price:20,risk:"Low"},
+{name:"Spring Onion Greens",type:"Greens",price:25,risk:"Medium"},
+{name:"Celery Leaves",type:"Greens",price:40,risk:"High"},
+{name:"Parsley",type:"Greens",price:45,risk:"High"},
+{name:"Lettuce",type:"Greens",price:35,risk:"Medium"},
+{name:"Kale",type:"Greens",price:60,risk:"High"},
+{name:"Swiss Chard",type:"Greens",price:55,risk:"High"},
+{name:"Collard Greens",type:"Greens",price:50,risk:"High"},
+{name:"Turnip Greens",type:"Greens",price:28,risk:"Medium"},
+{name:"Beet Greens",type:"Greens",price:26,risk:"Low"},
+{name:"Radish Greens",type:"Greens",price:22,risk:"Low"},
+{name:"Pumpkin Leaves",type:"Greens",price:18,risk:"Low"},
+{name:"Sweet Potato Leaves",type:"Greens",price:20,risk:"Low"},
+{name:"Pea Shoots",type:"Greens",price:35,risk:"Medium"},
+{name:"Garlic Greens",type:"Greens",price:40,risk:"Medium"},
+{name:"Onion Greens",type:"Greens",price:24,risk:"Low"},
+{name:"Fenugreek Microgreens",type:"Greens",price:70,risk:"High"},
+{name:"Mustard Microgreens",type:"Greens",price:75,risk:"High"},
+{name:"Radish Microgreens",type:"Greens",price:80,risk:"High"},
+{name:"Basil Leaves",type:"Greens",price:45,risk:"Medium"},
+{name:"Tulsi Leaves",type:"Greens",price:30,risk:"Low"},
+{name:"Dill Leaves",type:"Greens",price:38,risk:"Medium"},
+{name:"Moringa Greens",type:"Greens",price:22,risk:"Medium"},
+{name:"Fenugreek Sprouts",type:"Greens",price:35,risk:"Medium"},
+{name:"Alfalfa Sprouts",type:"Greens",price:50,risk:"High"},
+{name:"Sunflower Greens",type:"Greens",price:60,risk:"High"},
+{name:"Broccoli Greens",type:"Greens",price:55,risk:"High"},
+{name:"Cabbage Greens",type:"Greens",price:20,risk:"Low"},
+{name:"Cauliflower Greens",type:"Greens",price:22,risk:"Low"},
+{name:"Watercress",type:"Greens",price:48,risk:"High"}
+
+];
+
+
+// ================= FUNCTIONS =================
+function changeLanguage(){
+  currentLang = document.getElementById("langSelect").value;
+  document.getElementById("titleText").innerText = langText[currentLang].title;
+  document.getElementById("subText").innerText = langText[currentLang].sub;
+  renderData();
+}
+
+function renderData(){
+  const grid = document.getElementById("cropGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+  grid.innerHTML = "";
+
+  crops.filter(c =>
+    (category==="All" || c.type===category) &&
+    c.name.toLowerCase().includes(search)
+  ).forEach(c=>{
+    const t = langText[currentLang];
+    grid.innerHTML += `
+      <div class="card">
+        <div class="card-header">
+          <h3>${c.name}</h3>
+          <span class="tag">${t[c.type]||c.type}</span>
+        </div>
+        <div class="price">₹${c.price} / kg</div>
+        <span class="badge ${c.risk.toLowerCase()}">
+          ${t[c.risk]||c.risk} ${t.Risk}
+        </span>
+        <div class="date">
+          ${t.Updated}: ${new Date().toDateString()}
+        </div>
+      </div>
+    `;
+  });
+}
+
+document.getElementById("searchInput").addEventListener("keyup",renderData);
+document.getElementById("categoryFilter").addEventListener("change",renderData);
+
+// INIT
+renderData();
+
+function goDashboard(){
+  window.location.href = "dashboard/dashboard.html";
+}
+
+
+</script>
+
+</body>
+</html>
