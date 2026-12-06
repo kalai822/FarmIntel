@@ -366,34 +366,54 @@ button:hover {
 </div>
 
 <script>
-function predictPrice(){
+async function predictPrice() {
   const crop = document.getElementById("cropSelect").value;
+  const resultBox = document.getElementById("resultBox");
 
-  if(!crop){
+  if (!crop) {
     alert("Please select a crop first");
     return;
   }
 
-  // Simulated API response
-  const simulatedData = {
-    crop: crop,
-    price: "₹" + (Math.floor(Math.random()*1000)+100),
-    category: ["High","Medium","Low"][Math.floor(Math.random()*3)],
-    risk: ["Low","Moderate","High"][Math.floor(Math.random()*3)],
-    updated: new Date().toLocaleString()
-  };
+  resultBox.innerHTML = "Loading prediction...";
 
-  document.getElementById("resultBox").innerHTML = `
-    <div>
-      <h3>${simulatedData.crop}</h3>
-      <div class="price">${simulatedData.price}</div>
-      <div class="small">Category: ${simulatedData.category}</div>
-      <div class="small">Risk: ${simulatedData.risk}</div>
-      <div class="small">Updated: ${simulatedData.updated}</div>
-      <div class="small">Stored in backend ✔</div>
-    </div>
-  `;
+  try {
+    const response = await fetch(
+      "https://farmintel-260v.onrender.com/api/predict",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ crop: crop })
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.error) {
+      resultBox.innerHTML = `<h3>${data.error}</h3>`;
+      return;
+    }
+
+    resultBox.innerHTML = `
+      <div>
+        <h3>${data.crop}</h3>
+        <div class="price">${data.price}</div>
+        <div class="small">Category: ${data.category}</div>
+        <div class="small">Risk: ${data.risk}</div>
+        <div class="small">Updated: ${data.updated}</div>
+        <div class="small">Stored in backend ✔</div>
+      </div>
+    `;
+  } catch (error) {
+    resultBox.innerHTML =
+      "<h3>Unable to connect to backend. Please try again.</h3>";
+    console.error(error);
+  }
 }
+</script>
+
 </script>
 
 </body>
