@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - FarmIntel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* ===== BACKGROUND IMAGE ===== */
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("bgg.png") no-repeat center center / cover;
+            color: #1f2937;
+        }
+
+        /* ===== NAVBAR (INDEX STYLE) ===== */
+        nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+
+    background: rgba(0, 0, 0, 0.6);   /* dark transparent */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #16a34a;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #ebeef5;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #08903e;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dark {
+            background: #111827;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 120px auto 60px; /* top margin increased to avoid navbar overlap */
+            padding: 20px;
+        }
+
+        h1.title {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+        }
+
+        .about-box {
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            backdrop-filter: blur(6px);
+        }
+
+        .about-box p {
+            color: #1f2937;
+            line-height: 1.7;
+        }
+
+        /* APPROACH CARDS */
+        .approach {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.85);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            backdrop-filter: blur(6px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #1f2937;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin: 60px auto;
+            width: 85%;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            color: #e5e7eb;
+            font-size: 16px;
+        }
+
+        .cta button {
+            background: #16a34a;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* SCROLL ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🌾 FarmIntel</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="crops.html">Crops Catalog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="login.html">
+            <button class="btn btn-dark">Get Started</button>
+        </a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1 class="title reveal">About FarmIntel</h1>
+
+        <div class="about-box reveal">
+            <p>
+                FarmIntel is a cutting-edge agricultural decision support platform that leverages
+                artificial intelligence to help farmers maximize their profits and minimize risks.
+                Our mission is to democratize access to advanced market intelligence and predictive
+                analytics for farmers of all sizes.
+                <br><br>
+                By combining historical price data, real-time weather information, and sophisticated
+                AI models, FarmIntel provides actionable insights that help farmers make informed
+                decisions about when and where to sell their crops.
+            </p>
+        </div>
+
+        <h2 style="color:white; text-align:center; margin-bottom:30px;" class="reveal">Our Approach</h2>
+
+        <div class="approach">
+            <div class="card reveal">
+                <h3>📊 Data-Driven Predictions</h3>
+                <p>
+                    We analyze historical price trends, seasonal patterns, and market conditions
+                    to generate accurate crop price forecasts.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <h3>☁ Weather Integration</h3>
+                <p>
+                    Our spoilage risk analysis incorporates real-time weather data to help you
+                    protect your harvest from unexpected losses.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <h3>🤖 AI-Powered Recommendations</h3>
+                <p>
+                    Advanced machine learning models synthesize multiple data sources to provide
+                    clear, actionable recommendations tailored to your situation.
+                </p>
+            </div>
+        </div>
+
+        <div class="cta reveal">
+            <h2>Join Us in Revolutionizing Agriculture</h2>
+            <p>Start making smarter farming decisions today with FarmIntel.</p>
+            <button onclick="window.location.href='login.html'">
+                Get Started Free
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const reveals = document.querySelectorAll(".reveal");
+
+        function revealOnScroll() {
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
+    </script>
+
+</body>
+</html>

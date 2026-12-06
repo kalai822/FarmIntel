@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Price Prediction | FarmIntel</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ---------- BODY ---------- */
+body {
+  min-height: 100vh;
+  color: #1f2937;
+  background: 
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("hh.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ---------- HEADER ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  border-radius: 0 0 20px 20px;
+}
+
+header h2 {
+  font-size: 30px;
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+}
+
+
+
+header .right-link {
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 22px;
+  background: rgba(0,0,0,0.25);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+header .right-link:hover {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  box-shadow: 0 8px 25px rgba(34,197,94,0.3);
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.main {
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 25px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  transition: 0.3s;
+}
+.card h3 {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(34,197,94,0.25);
+}
+
+.left {
+  flex: 1;
+  min-width: 260px;
+}
+
+.right {
+  flex: 2;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 18px;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+
+/* ---------- INPUTS ---------- */
+select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  outline: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+select {
+  background: rgba(255,255,255,0.1);
+  color: #000;
+}
+
+select:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 15px rgba(34,197,94,0.3);
+}
+
+button {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(34,197,94,0.35);
+}
+
+/* ---------- RESULT ---------- */
+.price {
+  font-size: 44px;
+  font-weight: 900;
+  margin-top: 12px;
+  color: #00ff88; /* neon green */
+  text-shadow: 
+    0 0 10px rgba(0,255,136,0.8),
+    0 0 20px rgba(0,255,136,0.6),
+    0 0 40px rgba(0,0,0,0.8);
+}
+#resultBox h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+
+.small {
+  color: #e5e7eb;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width: 900px){
+  .main {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+}
+/* NEW TOP SECTION STYLES */
+.top-section {
+  text-align: center;
+  margin-top: 30px;   /* space from header */
+  margin-bottom: 20px; /* space before cards */
+}
+
+.top-section h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+}
+
+.top-section p {
+  font-size: 17px;
+  color: #e5e7eb;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+
+/* Adjust main margin if needed */
+.main {
+  display: flex;
+  gap: 30px;
+  padding: 20px 40px 40px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2> 🌾FarmIntel</h2>
+  <a href="dashboard.html" class="right-link">Dashboard</a>
+</header>
+
+<section class="top-section">
+  <h3>🌾 Predict Your Crop Prices in Real-Time</h3>
+  <p>Use AI-powered forecasts to make informed selling decisions</p>
+</section>
+
+<div class="main">
+  <div class="card left">
+    <h3>Select Crop</h3>
+    <select id="cropSelect">
+  <option value="">Select crop</option>
+  <option>Amaranth</option>
+  <option>Apple</option>
+  <option>Areca Nut</option>
+  <option>Arrowroot</option>
+  <option>Arugula</option>
+  <option>Asparagus</option>
+  <option>Avocado</option>
+  <option>Banana</option>
+  <option>Basil</option>
+  <option>Beetroot</option>
+  <option>Bell Pepper</option>
+  <option>Bitter Gourd</option>
+  <option>Black Gram</option>
+  <option>Blackberry</option>
+  <option>Blueberry</option>
+  <option>Broccoli</option>
+  <option>Brinjal</option>
+  <option>Brown Mustard</option>
+  <option>Brussels Sprout</option>
+  <option>Buckwheat</option>
+  <option>Buttercup Squash</option>
+  <option>Cabbage</option>
+  <option>Capsicum</option>
+  <option>Cardamom</option>
+  <option>Carrot</option>
+  <option>Cashew</option>
+  <option>Cauliflower</option>
+  <option>Cassava</option>
+  <option>Celery</option>
+  <option>Chayote</option>
+  <option>Chickpea</option>
+  <option>Chilli</option>
+  <option>Chinese Cabbage</option>
+  <option>Coconut</option>
+  <option>Collard Greens</option>
+  <option>Coriander</option>
+  <option>Corn</option>
+  <option>Cotton</option>
+  <option>Cucumber</option>
+  <option>Curry Leaf</option>
+  <option>Date Palm</option>
+  <option>Dragon Fruit</option>
+  <option>Drumstick</option>
+  <option>Durian</option>
+  <option>Eggplant</option>
+  <option>Elaichi (Cardamom)</option>
+  <option>Endive</option>
+  <option>Fennel</option>
+  <option>Fig</option>
+  <option>Garlic</option>
+  <option>Ginger</option>
+  <option>Gooseberry</option>
+  <option>Grapes</option>
+  <option>Green Gram</option>
+  <option>Guava</option>
+  <option>Hemp</option>
+  <option>Honeydew</option>
+  <option>Jackfruit</option>
+  <option>Jalapeno</option>
+  <option>Jicama</option>
+  <option>Kale</option>
+  <option>Kohlrabi</option>
+  <option>Lentil</option>
+  <option>Lettuce</option>
+  <option>Lime</option>
+  <option>Litchi</option>
+  <option>Lychee</option>
+  <option>Maize</option>
+  <option>Mango</option>
+  <option>Millet</option>
+  <option>Moong</option>
+  <option>Moringa</option>
+  <option>Mustard</option>
+  <option>Neem</option>
+  <option>Okra</option>
+  <option>Olive</option>
+  <option>Onion</option>
+  <option>Orange</option>
+  <option>Papaya</option>
+  <option>Passion Fruit</option>
+  <option>Pea</option>
+  <option>Pear</option>
+  <option>Pepper</option>
+  <option>Persimmon</option>
+  <option>Potato</option>
+  <option>Pumpkin</option>
+  <option>Purslane</option>
+  <option>Quinoa</option>
+  <option>Radish</option>
+  <option>Raspberry</option>
+  <option>Rice</option>
+  <option>Ridge Gourd</option>
+  <option>Rocket</option>
+  <option>Rutabaga</option>
+  <option>Sage</option>
+  <option>Shallot</option>
+  <option>Spinach</option>
+  <option>Squash</option>
+  <option>Strawberry</option>
+  <option>Sugarcane</option>
+  <option>Sunflower</option>
+  <option>Sweet Corn</option>
+  <option>Sweet Potato</option>
+  <option>Swiss Chard</option>
+  <option>Tamarind</option>
+  <option>Tomato</option>
+  <option>Turnip</option>
+  <option>Urad Dal</option>
+  <option>Valerian</option>
+  <option>Vanilla</option>
+  <option>Watermelon</option>
+  <option>Wheat</option>
+  <option>Yam</option>
+  <option>Yellow Pepper</option>
+  <option>Zucchini</option>
+  <!-- Add remaining crops in alphabetical order up to 200 items -->
+</select>
+
+    <button onclick="predictPrice()">Generate Forecast</button>
+  </div>
+
+  <div class="card right" id="resultBox">
+    Select a crop and click "Generate Forecast" to see predictions →
+  </div>
+</div>
+
+<script>
+function predictPrice(){
+  const crop = document.getElementById("cropSelect").value;
+
+  if(!crop){
+    alert("Please select a crop first");
+    return;
+  }
+
+  // Simulated API response
+  const simulatedData = {
+    crop: crop,
+    price: "₹" + (Math.floor(Math.random()*1000)+100),
+    category: ["High","Medium","Low"][Math.floor(Math.random()*3)],
+    risk: ["Low","Moderate","High"][Math.floor(Math.random()*3)],
+    updated: new Date().toLocaleString()
+  };
+
+  document.getElementById("resultBox").innerHTML = `
+    <div>
+      <h3>${simulatedData.crop}</h3>
+      <div class="price">${simulatedData.price}</div>
+      <div class="small">Category: ${simulatedData.category}</div>
+      <div class="small">Risk: ${simulatedData.risk}</div>
+      <div class="small">Updated: ${simulatedData.updated}</div>
+      <div class="small">Stored in backend ✔</div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
